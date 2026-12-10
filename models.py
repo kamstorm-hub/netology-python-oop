@@ -1,11 +1,11 @@
-"""Describe students, mentors, lecturers, and homework reviewers."""
+"""Классы участников учебной группы."""
 
 
 class Student:
-    """Store a student's courses and homework grades."""
+    """Студент и его оценки за домашние задания."""
 
     def __init__(self, name, surname, gender):
-        """Create a student with separate course lists and grades."""
+        """Создать студента."""
         self.name = name
         self.surname = surname
         self.gender = gender
@@ -14,7 +14,7 @@ class Student:
         self.grades = {}
 
     def rate_lecture(self, lecturer, course, grade):
-        """Rate a lecturer on a shared course or return an error."""
+        """Выставить лектору оценку за лекцию."""
         if (
             not isinstance(lecturer, Lecturer)
             or course not in self.courses_in_progress
@@ -30,7 +30,7 @@ class Student:
         return None
 
     def average_grade(self):
-        """Return the mean of all homework grades, or zero if empty."""
+        """Вернуть среднюю оценку за домашние задания."""
         total = 0
         count = 0
         for course_grades in self.grades.values():
@@ -41,59 +41,60 @@ class Student:
         return total / count
 
     def __str__(self):
-        """Return the student's name, grades, and course lists."""
+        """Вернуть информацию о студенте."""
+        courses = ', '.join(self.courses_in_progress)
+        finished = ', '.join(self.finished_courses)
         return (
             f'Имя: {self.name}\n'
             f'Фамилия: {self.surname}\n'
             f'Средняя оценка за домашние задания: {self.average_grade()}\n'
-            f'Курсы в процессе изучения: '
-            f'{", ".join(self.courses_in_progress)}\n'
-            f'Завершенные курсы: {", ".join(self.finished_courses)}'
+            f'Курсы в процессе изучения: {courses}\n'
+            f'Завершенные курсы: {finished}'
         )
 
     def __lt__(self, other):
-        """Compare homework means for two students."""
+        """Сравнить средние оценки студентов."""
         if not isinstance(other, Student):
             return NotImplemented
         return self.average_grade() < other.average_grade()
 
     def __gt__(self, other):
-        """Compare homework means for two students."""
+        """Сравнить средние оценки студентов."""
         if not isinstance(other, Student):
             return NotImplemented
         return self.average_grade() > other.average_grade()
 
     def __eq__(self, other):
-        """Check whether two students have equal homework means."""
+        """Проверить равенство средних оценок студентов."""
         if not isinstance(other, Student):
             return NotImplemented
         return self.average_grade() == other.average_grade()
 
 
 class Mentor:
-    """Store common mentor details and attached courses."""
+    """Общие данные преподавателя."""
 
     def __init__(self, name, surname):
-        """Create a mentor with an empty list of attached courses."""
+        """Создать преподавателя."""
         self.name = name
         self.surname = surname
         self.courses_attached = []
 
     def __str__(self):
-        """Return the mentor's name and surname."""
+        """Вернуть имя и фамилию."""
         return f'Имя: {self.name}\nФамилия: {self.surname}'
 
 
 class Lecturer(Mentor):
-    """Receive lecture grades from students."""
+    """Лектор, которому студенты ставят оценки."""
 
     def __init__(self, name, surname):
-        """Create a lecturer with a separate grade dictionary."""
+        """Создать лектора."""
         super().__init__(name, surname)
         self.grades = {}
 
     def average_grade(self):
-        """Return the mean of all lecture grades, or zero if empty."""
+        """Вернуть среднюю оценку за лекции."""
         total = 0
         count = 0
         for course_grades in self.grades.values():
@@ -104,36 +105,36 @@ class Lecturer(Mentor):
         return total / count
 
     def __str__(self):
-        """Return the lecturer's name and average lecture grade."""
+        """Вернуть информацию о лекторе."""
         return (
             f'{super().__str__()}\n'
             f'Средняя оценка за лекции: {self.average_grade()}'
         )
 
     def __lt__(self, other):
-        """Compare lecture means for two lecturers."""
+        """Сравнить средние оценки лекторов."""
         if not isinstance(other, Lecturer):
             return NotImplemented
         return self.average_grade() < other.average_grade()
 
     def __gt__(self, other):
-        """Compare lecture means for two lecturers."""
+        """Сравнить средние оценки лекторов."""
         if not isinstance(other, Lecturer):
             return NotImplemented
         return self.average_grade() > other.average_grade()
 
     def __eq__(self, other):
-        """Check whether two lecturers have equal lecture means."""
+        """Проверить равенство средних оценок лекторов."""
         if not isinstance(other, Lecturer):
             return NotImplemented
         return self.average_grade() == other.average_grade()
 
 
 class Reviewer(Mentor):
-    """Give homework grades to students on shared courses."""
+    """Проверяющий домашние задания."""
 
     def rate_hw(self, student, course, grade):
-        """Rate a student's homework or return an error."""
+        """Выставить студенту оценку за домашнее задание."""
         if (
             not isinstance(student, Student)
             or course not in self.courses_attached
@@ -149,12 +150,12 @@ class Reviewer(Mentor):
         return None
 
     def __str__(self):
-        """Return the reviewer's name and surname."""
+        """Вернуть имя и фамилию проверяющего."""
         return super().__str__()
 
 
 def average_homework_grade(students, course):
-    """Return the mean of all student grades for a course, or zero."""
+    """Посчитать среднюю оценку студентов по курсу."""
     total = 0
     count = 0
     for student in students:
@@ -167,7 +168,7 @@ def average_homework_grade(students, course):
 
 
 def average_lecture_grade(lecturers, course):
-    """Return the mean of all lecturer grades for a course, or zero."""
+    """Посчитать среднюю оценку лекторов по курсу."""
     total = 0
     count = 0
     for lecturer in lecturers:

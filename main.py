@@ -1,4 +1,4 @@
-"""Demonstrate every class and method from the OOP homework."""
+"""Пример работы с учебной группой."""
 
 from models import (
     Lecturer,
@@ -11,7 +11,7 @@ from models import (
 
 
 def main():
-    """Create two objects per class and demonstrate interaction."""
+    """Создать участников и проверить работу методов."""
     first_mentor = Mentor('Андрей', 'Иванов')
     second_mentor = Mentor('Елена', 'Смирнова')
     first_lecturer = Lecturer('Иван', 'Петров')
@@ -66,7 +66,7 @@ def main():
     print('Средняя оценка за лекции по Python:')
     print(average_lecture_grade(lecturers, 'Python'))
 
-    print('\nНедопустимые оценки и несовпадающие курсы:')
+    print('\nПримеры ошибок:')
     print(first_student.rate_lecture(first_reviewer, 'Python', 6))
     print(first_student.rate_lecture(first_lecturer, 'Java', 8))
     print(first_reviewer.rate_hw(first_student, 'Python', 11))
